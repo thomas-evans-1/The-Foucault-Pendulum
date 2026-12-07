@@ -20,6 +20,8 @@ def eq3(t, V, gamma=0.0):
     x, vx, y, vy = V
 
     z_squared = L**2 - x**2 - y**2
+    if z_squared <= 0:
+        raise ValueError("Pendulum is outside valid domain")
 
     velocity_term = (
         L**2 * (vx**2 + vy**2)
