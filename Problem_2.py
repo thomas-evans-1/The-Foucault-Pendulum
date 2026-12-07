@@ -7,6 +7,15 @@ from pathlib import Path
 FIG_DIR = Path(__file__).resolve().parent / "figures"
 FIG_DIR.mkdir(exist_ok=True)
 
+plt.rcParams.update({
+    'font.size': 36,
+    'axes.titlesize': 16,
+    'axes.labelsize': 14,
+    'xtick.labelsize': 12,
+    'ytick.labelsize': 12,
+    'legend.fontsize': 12,
+    'figure.titlesize': 18
+})
 
 # ==================================================
 # 1. Physical parameters
@@ -213,7 +222,7 @@ if __name__ == "__main__":
     # ==============================================
 
     fig, axes = plt.subplots(
-        2, 2, figsize=(8, 8),
+        2, 2, figsize=(7, 7),
         sharex=True, sharey=True
     )
 
@@ -248,9 +257,15 @@ if __name__ == "__main__":
             zorder=3
         )
 
-        ax.set_title(f"({chr(97 + i)}) {result['name']}")
-        ax.set_xlabel("x (m)")
-        ax.set_ylabel("y (m)")
+        ax.set_title(f"({chr(97 + i)}) {result['name']}", fontsize=16)
+
+        if i >= 2:
+            ax.set_xlabel("x (m)", fontsize=14)
+
+        if i % 2 == 0:
+            ax.set_ylabel("y (m)", fontsize=14)
+
+        ax.tick_params(axis="both", labelsize=12)
 
         ax.set_xlim(-1.2, 1.2)
         ax.set_ylim(-1.2, 1.2)
@@ -263,10 +278,18 @@ if __name__ == "__main__":
     fig.legend(
         handles, labels,
         loc="lower center",
-        ncol=3
+        ncol=3,
+        fontsize=14
     )
 
-    fig.tight_layout(rect=[0, 0.05, 1, 1])
+    fig.subplots_adjust(
+        left=0.12,
+        right=0.98,
+        bottom=0.15,
+        top=0.94,
+        wspace=0.08,
+        hspace=0.18
+    )
 
     fig.savefig(
         FIG_DIR / "problem_2_trajectories.pdf",
