@@ -209,17 +209,28 @@ if __name__ == "__main__":
         label="Small-amplitude period"
     )
 
-    ax.set_xlabel("Initial angle (degrees)")
-    ax.set_ylabel("Period (s)")
-    ax.grid(alpha=0.3)
-    ax.legend()
+    ax.set_xlabel("Initial angle (degrees)", fontsize=14)
+    ax.set_ylabel("Period (s)", fontsize=14)
 
-    fig.tight_layout()
+    ax.tick_params(axis="both", labelsize=12)
+
+    ax.grid(alpha=0.3)
+
+    ax.legend(fontsize=14)
+
+    fig.subplots_adjust(
+        left=0.14,
+        right=0.98,
+        bottom=0.13,
+        top=0.98
+    )
 
     fig.savefig(
         FIG_DIR / "problem_3_period.pdf",
         bbox_inches="tight"
     )
+
+    plt.show()
 
 
     # ==============================================
@@ -353,12 +364,12 @@ if __name__ == "__main__":
     # ==============================================
 
     fig, axes = plt.subplots(
-        1, 2, figsize=(10, 5),
+        1, 2, figsize=(8, 4.5),
         sharex=True, sharey=True
     )
 
     for i, (ax, result) in enumerate(
-        zip(axes, results)
+            zip(axes, results)
     ):
 
         ax.plot(
@@ -389,10 +400,18 @@ if __name__ == "__main__":
             zorder=3
         )
 
-        ax.set_title(f"({chr(97 + i)}) {result['name']}")
+        ax.set_title(
+            f"({chr(97 + i)}) {result['name']}",
+            fontsize=16
+        )
 
-        ax.set_xlabel("x (m)")
-        ax.set_ylabel("y (m)")
+        ax.set_xlabel("x (m)", fontsize=14)
+
+        if i == 0:
+            ax.set_ylabel("y (m)", fontsize=14)
+
+        ax.tick_params(axis="both", labelsize=12)
+
         ax.set_xlim(-1.2, 1.2)
         ax.set_ylim(-1.2, 1.2)
         ax.set_aspect("equal")
@@ -403,15 +422,25 @@ if __name__ == "__main__":
     fig.legend(
         handles, labels,
         loc="lower center",
-        ncol=2
+        bbox_to_anchor=(0.5, -0.02),
+        ncol=2,
+        fontsize=14
     )
 
-    fig.tight_layout(rect=[0, 0.07, 1, 1])
+    fig.subplots_adjust(
+        left=0.12,
+        right=0.98,
+        bottom=0.25,
+        top=0.92,
+        wspace=0.08
+    )
 
     fig.savefig(
         FIG_DIR / "problem_4_trajectories.pdf",
         bbox_inches="tight"
     )
+
+    plt.show()
 
 
     # ==============================================
