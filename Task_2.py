@@ -3,6 +3,7 @@ import matplotlib.pyplot as plt
 import ODE_RK4
 from pathlib import Path
 
+
 # Directory for generated figures
 FIG_DIR = Path(__file__).resolve().parent / "figures"
 FIG_DIR.mkdir(exist_ok=True)
@@ -21,16 +22,11 @@ plt.rcParams.update({
 # 1. Physical parameters
 # ==================================================
 
-g = 9.81
-L = 67
-m = 28
-gamma = 0
+from parameters import *
+from equations import eq1
+# I will replace T_analysical with T0, everything else in parameters.py
 
-goL = g / L
-omega0 = np.sqrt(goL)
-
-T_analytical = 2 * np.pi / omega0
-
+T_analytical = T0
 
 # ==================================================
 # 2. Numerical parameters
@@ -46,16 +42,7 @@ t_end = 100
 # 3. Equations of motion
 # ==================================================
 
-def F(t, V):
-
-    x, vx, y, vy = V
-
-    return np.array([
-        vx,
-        -goL * x - (gamma / m) * vx**2,
-        vy,
-        -goL * y - (gamma / m) * vy**2
-    ])
+#I've put this part of the code into equations.py
 
 
 # ==================================================
@@ -87,7 +74,7 @@ def run_experiment(name, V0):
 
     # Solve the system numerically
     t_list, V_list = ODE_RK4.runge_kutta_2nd_order_system(
-        F, V0, t0, t_end, dt, fig_dt
+        eq1, V0, t0, t_end, dt, fig_dt
     )
 
     # Convert results into NumPy arrays
