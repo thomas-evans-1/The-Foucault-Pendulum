@@ -8,13 +8,9 @@ from pathlib import Path
 # 1. Physical parameters
 # ==================================================
 
-g = 9.81
-L = 67
-m = 28
-gamma = 0
-
-omega0 = np.sqrt(g / L)
-T_linear = 2 * np.pi / omega0
+from parameters import *
+from equations import eq3
+T_linear = T0
 
 FIG_DIR = Path(__file__).resolve().parent / "figures"
 FIG_DIR.mkdir(exist_ok=True)
@@ -34,34 +30,7 @@ t_end = 100
 # 3. Nonlinear equations of motion (Equation 3)
 # ==================================================
 
-def F(t, V):
-
-    x, vx, y, vy = V
-
-    z_squared = L**2 - x**2 - y**2
-
-    if z_squared <= 0:
-        raise ValueError("Pendulum outside valid domain")
-
-    velocity_term = (
-        L**2 * (vx**2 + vy**2)
-        - (x * vy - y * vx)**2
-    ) / z_squared
-
-    ax = (
-        -x / L**2 * velocity_term
-        - g / L**2 * x * np.sqrt(z_squared)
-        - gamma / m * vx**2
-    )
-
-    ay = (
-        -y / L**2 * velocity_term
-        - g / L**2 * y * np.sqrt(z_squared)
-        - gamma / m * vy**2
-    )
-
-    return np.array([vx, ax, vy, ay])
-
+#Moved to Equation.py
 
 # ==================================================
 # 4. Small-amplitude analytical solution
@@ -92,7 +61,7 @@ def simulate(V0, duration=t_end):
 
     t_list, V_list = (
         ODE_RK4.runge_kutta_2nd_order_system(
-            F, V0, t0, duration, dt, fig_dt
+            eq3, V0, t0, duration, dt, fig_dt
         )
     )
 
