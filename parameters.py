@@ -19,3 +19,7 @@ gamma_air = 0.25 * math.pi * R**2    # kg/m
 # Worked out from the values above, never typed in by hand
 omega0 = math.sqrt(g / L)            # rad/s, swing frequency
 T0 = 2 * math.pi / omega0            # s, small-swing period (16.4 s)
+
+# Constant centrifugal term, the ball's rest point (11.4 cm south)
+c = Omega**2 * R_E * math.cos(sigma) * math.sin(sigma)   # m/s^2
+REST = (L * c / math.sqrt(g**2 + c**2), 0.0)             # (x, y) in m
