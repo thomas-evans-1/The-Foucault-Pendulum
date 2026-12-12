@@ -36,24 +36,26 @@ angles = np.unwrap(2 * angles) / 2
 precession = angles - angles[0]
 t_peaks = t[peaks]
 
-plt.figure(figsize=(12, 5))
+t_h = t_peaks / 3600
+angle = -np.degrees(precession)                        # clockwise, the way it turns in the north
+theory = np.degrees(Omega * np.cos(sigma)) * 3600 * t_h  # equation (5): Omega cos(sigma) t
 
-plt.subplot(1, 2, 1)
-plt.scatter(x[::20], y[::20], c=t[::20]/3600, s=0.5)
-plt.colorbar(label="Time (hours)")
-plt.xlabel("x (m)")
-plt.ylabel("y (m)")
-plt.title("Bob trajectory")
-plt.axis("equal")
+plt.figure(figsize=(6, 6))
 
-plt.subplot(1, 2, 2)
-plt.plot(t_peaks/3600, np.degrees(precession))
-plt.xlabel("Time (hours)")
+plt.subplot(2, 1, 1)
+plt.plot(t_h, angle, label="equation (4)")
+plt.plot(t_h, theory, "k--", label="Ω cos σ")
 plt.ylabel("Precession angle (degrees)")
 plt.title("Foucault Pendulum Precession")
+plt.legend()
+plt.grid()
+
+plt.subplot(2, 1, 2)
+plt.plot(t_h, angle - theory)
+plt.xlabel("Time (hours)")
+plt.ylabel("Difference (degrees)")
 plt.grid()
 
 plt.tight_layout()
+plt.savefig("figures/task5_precession.pdf", bbox_inches="tight")
 plt.show()
-
-
