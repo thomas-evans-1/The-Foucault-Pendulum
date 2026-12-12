@@ -2,6 +2,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 import ODE_RK4
 from pathlib import Path
+from scipy.signal import find_peaks
 
 
 # ==================================================
@@ -9,7 +10,7 @@ from pathlib import Path
 # ==================================================
 
 from parameters import *
-from equations import eq3
+from equations import eq1, eq3, eq4
 T_linear = T0
 
 FIG_DIR = Path(__file__).resolve().parent / "figures"
@@ -104,6 +105,40 @@ def calculate_period(t, x):
         return np.nan
 
     return np.mean(np.diff(crossing_times))
+
+
+# 7. Long simulation (hours) for Problem 4
+
+def simulate_long(equation, V0, hours):
+    """Like simulate(), but for runs lasting hours:
+    any equation, and a bigger step (dt = 0.05 s)."""
+
+    t_list, V_list = (
+        ODE_RK4.runge_kutta_2nd_order_system(
+            equation, V0, t0, hours * 3600, 0.05, 0.1
+        )
+    )
+
+    t = np.array(t_list)
+    V = np.array(V_list)
+
+    return t, V[:, 0], V[:, 2]
+
+# 8. Direction of the swing (as in Task_5_precession.py)
+
+
+def plane_angle(t, x, y):
+    """Angle (degrees, anticlockwise) the swing has turned,
+    measured at each turning point."""
+
+    r = np.sqrt(x**2 + y**2)
+    peaks, _ = find_peaks(r, distance=30)
+
+    angles = np.arctan2(y[peaks], x[peaks])
+    angles = np.unwrap(2 * angles) / 2
+
+    return t[peaks], np.degrees(angles - angles[0])
+
 
 
 if __name__ == "__main__":
