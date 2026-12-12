@@ -474,3 +474,64 @@ if __name__ == "__main__":
     )
 
     plt.show()
+
+
+    # Figure 5: Problem 4 over 10 hours, no Earth
+    # Equation (1) against equation (3), push 0.1 m/s
+
+    hours = 10
+    V0 = [1, 0, 0, 0.1]
+
+    t, x1, y1 = simulate_long(eq1, V0, hours)
+    t, x3, y3 = simulate_long(eq3, V0, hours)
+
+    # Airy estimate: (3/8) * omega0 * a * b / L^2, with a = 1 m, b = 0.1 / omega0
+    airy = np.degrees(3 / 8 * omega0 * 1 * (0.1 / omega0) / L**2) * 3600
+
+    fig, axes = plt.subplots(1, 2, figsize=(10, 4.5))
+
+    # (a) one swing at the start, and one after 10 hours
+    first = t < T0
+    last = t > t[-1] - T0
+
+    axes[0].plot(x3[first], y3[first], color="gray", label="Start")
+    axes[0].plot(x1[last], y1[last], "--", label=f"Equation (1) after {hours} h")
+    axes[0].plot(x3[last], y3[last], label=f"Equation (3) after {hours} h")
+
+    axes[0].set_xlabel("x (m)", fontsize=14)
+    axes[0].set_ylabel("y (m)", fontsize=14)
+    axes[0].set_xlim(-1.2, 1.2)
+    axes[0].set_ylim(-1.2, 1.2)
+    axes[0].set_aspect("equal")
+    axes[0].set_title("(a) One swing", fontsize=16)
+    axes[0].grid(alpha=0.3)
+    axes[0].legend(fontsize=9)
+
+    # (b) direction of the long axis against time
+    for x, y, name in [(x1, y1, "Equation (1)"), (x3, y3, "Equation (3)")]:
+
+        t_peaks, angle = plane_angle(t, x, y)
+        rate = np.polyfit(t_peaks / 3600, angle, 1)[0]
+
+        print(f"{name}: {rate:.3f} degrees per hour")
+
+        axes[1].plot(t_peaks / 3600, angle, label=f"{name}: {rate:.2f}°/h")
+
+    axes[1].plot([0, hours], [0, airy * hours], "k:", label=f"Airy estimate: {airy:.2f}°/h")
+
+    print(f"Airy estimate: {airy:.3f} degrees per hour")
+
+    axes[1].set_xlabel("Time (hours)", fontsize=14)
+    axes[1].set_ylabel("Angle turned (degrees)", fontsize=14)
+    axes[1].set_title("(b) No Earth, still turning", fontsize=16)
+    axes[1].grid(alpha=0.3)
+    axes[1].legend(fontsize=10)
+
+    fig.tight_layout()
+
+    fig.savefig(
+        FIG_DIR / "task4_airy_no_earth.pdf",
+        bbox_inches="tight"
+    )
+
+    plt.show()
